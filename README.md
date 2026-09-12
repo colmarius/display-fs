@@ -25,6 +25,8 @@ In an Amp orb, `.agents/setup` installs the Rust development environment and sta
 
 This repository uses [dot-agents](https://dot-agents.dev/) for reusable skills and durable work context. Project-specific instructions live in `AGENTS.md`; durable work items live under `.agents/work/`, while reusable research remains under `.agents/research/`.
 
+The installed workflow was synced on 2026-09-12 from [upstream main](https://github.com/colmarius/dot-agents/commit/5693ee3973328e8759ee6af550f340990aa223a5), whose installable files match [v0.5.1](https://github.com/colmarius/dot-agents/releases/tag/v0.5.1). It continues to track `main`. Work items can use a scoped next action in `index.md` without a separate plan; new items cannot start as `completed`.
+
 ```bash
 # Preview upstream workflow updates
 .agents/scripts/sync.sh --diff
@@ -32,6 +34,8 @@ This repository uses [dot-agents](https://dot-agents.dev/) for reusable skills a
 # Sync the latest workflow from the configured main ref
 .agents/scripts/sync.sh
 ```
+
+Preview exits with status 1 when updates are pending. Sync backs up and replaces differing upstream-managed files; project instructions, orb hooks, and work/research content are preserved. The sync helper downloads the complete installer before execution and aborts if the download fails.
 
 ## Hardware
 

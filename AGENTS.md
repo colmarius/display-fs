@@ -36,7 +36,7 @@ Request or change
                                                                     └─ Promote → Commit snapshot → Remove
 ```
 
-Keep small, self-contained planning and execution in the current conversation. Create a work item when resumption, coordination, handoff, auditability, durable decisions, or an explicit request justifies repository context. Implement in the current thread by default and hand off only when another worker or environment genuinely helps.
+Keep small, self-contained planning and execution in the current conversation. Create a work item when resumption, coordination, handoff, auditability, durable decisions, or an explicit request justifies repository context. Within a work item, a scoped next action in `index.md` is enough; save a plan only when sequencing needs one. Implement in the current thread by default and hand off only when another worker or environment genuinely helps.
 
 Durable work lives under `.agents/work/<category>/<slug>/`. Follow `.agents/work/AGENTS.md` for the canonical artifact, status, handoff, and completion contract. Existing files under `.agents/plans/` predate this workflow; preserve them as legacy project records, but use `agent-work` for new durable work.
 
